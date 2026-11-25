@@ -217,6 +217,12 @@ int test_3des_new_api(unsigned int variant)
 	}
 #endif /* ICA_FIPS */
 
+	if (!libica_function_available(DES3_CBC)) {
+		printf("All 3DES-CBC-CS tests skipped."
+		    " (3DES-CBC not available)\n");
+		return TEST_SKIP;
+	}
+
 	for (i = 0; i < number_of_testcases ; i++) {
 		memcpy(tmp_iv, NIST_IV, iv_size);
 		rc = ica_3des_cbc_cs(NIST_TEST_DATA[i], enc_text,
@@ -289,6 +295,12 @@ int test_des_new_api(unsigned int variant)
 	}
 #endif /* ICA_FIPS */
 
+	if (!libica_function_available(DES_CBC)) {
+		printf("All DES-CBC-CS tests skipped."
+		    " (DES-CBC not available)\n");
+		return TEST_SKIP;
+	}
+
 	for (i = 0; i < number_of_testcases ; i++) {
 		memcpy(tmp_iv, NIST_IV, iv_size);
 		rc = ica_des_cbc_cs(NIST_TEST_DATA[i], enc_text,
@@ -358,6 +370,12 @@ int test_aes_new_api(unsigned int variant)
 	int rc = 0;
 	unsigned int i = 0;
 
+	if (!libica_function_available(AES_CBC)) {
+		printf("All AES-CBC-CS tests skipped."
+		    " (AES-CBC not available)\n");
+		return TEST_SKIP;
+	}
+
 	for (i = 0; i < number_of_testcases ; i++) {
 		memcpy(tmp_iv, NIST_IV, iv_size);
 		rc = ica_aes_cbc_cs(NIST_TEST_DATA[i], enc_text,
@@ -424,6 +442,12 @@ int test_aes128_new_api(void)
 	unsigned int number_of_testcases = 6;
 	int rc = 0;
 	unsigned int i = 0;
+
+	if (!libica_function_available(AES_CBC)) {
+		printf("All AES-128-CBC-CS tests skipped."
+		    " (AES-CBC not available)\n");
+		return TEST_SKIP;
+	}
 
 	memcpy(key, NIST_KEY, sizeof(key));
 	for (i = 0; i < number_of_testcases ; i++) {
@@ -510,11 +534,18 @@ int main(int argc, char **argv)
 
 	set_verbosity(argc, argv);
 
+	if (!libica_function_available(AES_CBC) &&
+	    !libica_function_available(DES_CBC) &&
+	    !libica_function_available(DES3_CBC)) {
+		printf("Skipping CBC-CS test, because none of AES-CBC, DES-CBC or 3DES-CBC are available on this machine.\n");
+		return TEST_SKIP;
+	}
+
 	rc = 0;
 
 	/* known answer tests for AES128 */
 	rc = test_aes128_new_api();
-	if (rc) {
+	if (rc && rc != TEST_SKIP) {
 		printf("test_aes128_new_api for CBC_CS mode with AES-128 "
 		"failed.\n");
 		return TEST_FAIL;
@@ -526,7 +557,7 @@ int main(int argc, char **argv)
 		VV_(printf("\n--- Test cycle with CBCCS variant %d ---\n", variant));
 		/* AES 192 & 256 test */
 		rc = test_aes_new_api(variant);
-		if (rc) {
+		if (rc && rc != TEST_SKIP) {
 			printf("test_aes_new_api for CBC_CS mode with AES (192|256) "
 			       "failed.\n");
 			return TEST_FAIL;
@@ -543,7 +574,7 @@ int main(int argc, char **argv)
 		/* 3DES tests */
 		rc = test_3des_new_api(variant);
 		if (rc && rc != TEST_SKIP) {
-			printf("test_des_new_api for CBC_CS mode with 3DES "
+			printf("test_3des_new_api for CBC_CS mode with 3DES "
 			       "failed.\n");
 			return TEST_FAIL;
 		}
