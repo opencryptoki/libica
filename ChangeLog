@@ -1,3 +1,12 @@
+v4.4.3
+   [PATCH] Various bug fixes and security hardening
+   Fixes for the following vulnerabilities (CVE assignment still pending):
+   https://github.com/opencryptoki/libica/security/advisories/GHSA-fw4r-m2gr-2xh8
+   https://github.com/opencryptoki/libica/security/advisories/GHSA-79cx-4q7r-fc86
+   https://github.com/opencryptoki/libica/security/advisories/GHSA-rf76-7rr7-wc9x
+   https://github.com/opencryptoki/libica/security/advisories/GHSA-6g9h-cq42-rhq3
+   https://github.com/opencryptoki/libica/security/advisories/GHSA-cw7w-8v7f-vqh8
+   https://github.com/opencryptoki/libica/security/advisories/GHSA-fj2m-xwvc-6j56
 v4.4.2
    [FEATURE] Updates for FIPS 140-3 certification 2026
    [PATCH] Various bug fixes
